@@ -1,0 +1,7 @@
+{
+  "name": "cbs-metro-rapor",
+  "private": true,
+  "dependencies": {
+    "docx": "^9.16.2"
+  }
+}

@@ -1,0 +1,41 @@
+hat_kodu;moovit_yon;moovit_durak;sure_dk;duzey;not
+412;Serkan Özçeri Cd. → Ertuğrul Gazi İ.Ö.O. 1;58;48;A;
+422;İstasyon Depolama 1 → Yavuz Selim Merkez;55;50;A;ilk mesajda 49
+501;Gesi Bağları Depolama → Ak Çarşı;74;71;A;ilk mesajda 71
+501B;Elzem Sokak → Ak Çarşı;65;62;A;
+507;Marmaray Tren İstasyonu 1 → Darıca Merkez;39;31;A;ilk mesajda 31
+417;İstasyon Depolama Alanı 1 → Serkan Özçeri Cd.;42;40;A;ilk mesajda 40
+480;Emlak Konut → Özgünkent 1;110;100;A;ilk mesajda 100
+419;İstasyon Depolama Alanı 1 → Mevlana Parkı;32;29;A;ilk mesajda 29
+501E;Gesi Bağları Depolama → Ak Çarşı;76;74;A;ilk mesajda 86 (dönüşle karışmış olabilir)
+501E;dönüş;83;87;A;
+502;Kentönü Depolama Alanı → Ak Çarşı;56;60;A;ilk mesajda 60
+510B;Kentönü Depolama Alanı → Güzeller OSB Giriş;94;102;A;ilk mesajda 113
+515B;Kentönü Depolama Alanı → K.B.B. Otobüs Garajı 1;89;89;A;ilk mesajda 89
+563;Özgünkent → Fatih Devlet Hastanesi 6;66;62;A;ilk mesajda 65
+416;;;36;B;ikinci mesajda süre yok
+315;;;99;B;
+325;;;77;B;
+425;;;92;B;
+430;;;104;B;ikinci mesajda 106 durak, süre yok
+440;;;109;B;
+480A;;;49;B;
+510;;;107;B;
+515;;;94;B;
+302;;;52;B;
+320;;;108;B;
+325H;gidiş;;56;B;
+325H;dönüş;;62;B;
+406;;;29;B;
+407;;;54;B;
+408;;;43;B;
+409;;;46;B;
+411;;;47;B;
+414;;;38;B;
+423;;;96;B;
+426;;;45;B;
+431;;;51;B;
+434;;;42;B;
+490;;;58;B;
+498;gidiş;;50;B;
+498;dönüş;;43;B;

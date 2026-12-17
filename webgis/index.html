@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gebze–Darıca metrosu ve otobüs ağı</title>
+<meta name="description" content="M1 Gebze OSB – Darıca Sahil metrosu açılmadan önce mahalle düzeyinde erişim, otobüs bağlantısı ve süre kazancı analizi.">
+<link rel="stylesheet" href="lib/leaflet.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<!-- "Bugün aktarmasız gidilemiyor" için taralı desen: renk tek başına anlam taşımasın -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="tarama" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e6e6e6"/><line x1="0" y1="0" x2="0" y2="6" stroke="#8a8a8a" stroke-width="1.8"/></pattern></defs></svg>
+<aside id="panel" aria-label="Harita paneli">
+  <header class="baslik">
+    <h1>Gebze–Darıca metrosu ve otobüs ağı</h1>
+    <p class="giris">M1 açılmadan önce: kim metroya yürüyebilecek, kim otobüse muhtaç, yolculuk ne kadar kısalacak?</p>
+  </header>
+
+  <section class="bolum" aria-labelledby="g-baslik">
+    <h2 id="g-baslik"><label for="gosterge">Haritada göster</label></h2>
+    <select id="gosterge"></select>
+    <div id="gorunum" class="gorunum" role="group" aria-label="Senaryo görünümü" hidden>
+      <button type="button" data-g="kazanc" aria-pressed="true">Süre kazancı</button>
+      <button type="button" data-g="bugun" aria-pressed="false">Bugün</button>
+      <button type="button" data-g="metro" aria-pressed="false">Metroyla</button>
+    </div>
+    <button id="oynat" class="ana-dugme oynat" type="button" hidden>Bugünden metroya geçişi oynat</button>
+    <p id="rozet" class="rozet"></p>
+    <p id="aciklama" class="aciklama"></p>
+    <div id="lejant" class="lejant" aria-live="polite"></div>
+    <p id="ozet" class="ozet"></p>
+  </section>
+
+  <section class="bolum" aria-labelledby="q-baslik">
+    <h2 id="q-baslik">Bir noktanın metroya erişimi</h2>
+    <p class="not">Düğmeye basıp haritada bir yere tıklayın: en yakın istasyona yol ağı üzerinden yürüme süresi ve oradaki binaların otobüsle metroya bağlantısı.</p>
+    <button id="sorgu-dugme" class="ana-dugme" type="button" aria-pressed="false">Haritada nokta seç</button>
+    <div id="sorgu-sonuc" class="sorgu-sonuc" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="bolum" aria-labelledby="h-baslik">
+    <h2 id="h-baslik">İstasyonlar</h2>
+    <p class="not">Çubuk: istasyona 15 dakikada yürüyebilen nüfus (yalnızca yürüme).</p>
+    <ol id="hat-semasi" class="hat-semasi"></ol>
+  </section>
+
+  <section class="bolum" aria-labelledby="s-baslik">
+    <h2 id="s-baslik">Mahalle sıralaması</h2>
+    <p id="sira-not" class="not"></p>
+    <ol id="siralama" class="siralama"></ol>
+    <button id="tumunu" class="metin-dugme" type="button" aria-expanded="false">Tüm 63 mahalleyi göster</button>
+  </section>
+
+  <section class="bolum" aria-labelledby="k-baslik">
+    <h2 id="k-baslik">Katmanlar</h2>
+    <label class="secim"><input type="checkbox" id="k-yurume"> Yürüme alanı sınırları (5 / 10 / 15 dk)</label>
+    <div class="alt-lejant" id="lj-yurume" hidden>
+      <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" class="y5"/></svg>5 dk</span>
+      <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" class="y10"/></svg>10 dk</span>
+      <span><svg width="28" height="8"><line x1="0" y1="4" x2="28" y2="4" class="y15"/></svg>15 dk</span>
+    </div>
+    <label class="secim"><input type="checkbox" id="k-otobus"> Otobüs hatlarının metroyla ilişkisi</label>
+    <div class="alt-lejant" id="lj-otobus" hidden>
+      <span><i class="cizgi" style="background:#1757ac"></i>Paralel: metroyu tekrarlıyor</span>
+      <span><i class="cizgi" style="background:#f47230"></i>Uzun ortak kesim: kısaltma adayı</span>
+      <span><i class="cizgi ince" style="background:#b9b5ad"></i>Diğer hatlar</span>
+    </div>
+    <label class="secim"><input type="checkbox" id="k-kume"> Bağlantısı zayıf kümeler ve öneriler</label>
+    <div class="alt-lejant" id="lj-kume" hidden>
+      <span><i class="kutu" style="--r:#f47230"></i>Yeni besleyici güzergâh</span>
+      <span><i class="kutu" style="--r:#257de0"></i>Mevcut hatların sıklığını artır</span>
+      <span><i class="kutu" style="--r:#00b894"></i>Yaya bağlantısı / durak yeri</span>
+      <span><i class="kutu" style="--r:#5a5a5a"></i>Kırsal: çağrılı hizmet</span>
+    </div>
+    <p class="not">Otobüs hatları ile kümeler aynı anda açılmaz: ikisinde turuncu farklı anlam taşır.</p>
+    <label class="secim"><input type="checkbox" id="k-altlik"> Sokak altlığı (Esri, internet gerekir)</label>
+  </section>
+
+  <details class="bolum yontem">
+    <summary>Yöntem, varsayımlar ve kaynaklar</summary>
+    <ul>
+      <li><b>Kapsam:</b> yalnızca inşaatı süren ilk etap (M1, 11 istasyon, 15,4 km). Planlanan M1B uzatması haritada kesikli çizgiyle gösterilir, hesaba girmez.</li>
+      <li><b>Nüfus:</b> TÜİK ADNKS 2025 mahalle nüfusu, OSM konut yapılarına taban alanıyla dağıtıldı.</li>
+      <li><b>Yürüme:</b> OSM yaya ağı üzerinde 1,25 m/sn; istasyon girişine 100 m yaklaşım.</li>
+      <li><b>Otobüs:</b> e-komobil tarifeleri (Aralık 2026), 67 hat. Hız Moovit süreleriyle 16 km/sa olarak kalibre edildi. Bekleme: tarifeye bakan yolcu.</li>
+      <li><b>Aktarma:</b> otobüs → metro tek aktarma hesaplandı; otobüs + otobüs aktarması kapsam dışı. Bugün aktarmasız gidemeyenler süre ortalamasına katılmadı.</li>
+      <li><b>Metro:</b> uçtan uca 22 dk ve 10 dk aralık (temkinli varsayım).</li>
+      <li><b>Endeks:</b> 66 farklı ağırlık birleşimiyle denendi; mahalle kartında en iyi ve en kötü sıra verilir.</li>
+    </ul>
+    <p class="not">Kaynaklar: © OpenStreetMap katkıcıları (ODbL), Overture Maps (CDLA-Permissive-2.0), TÜİK, e-komobil, Moovit. Analiz: PostgreSQL/PostGIS/pgRouting, QGIS. CBS dönem projesi, Aralık 2026.</p>
+  </details>
+</aside>
+
+<main id="harita" aria-label="Etkileşimli harita"></main>
+
+<script src="lib/leaflet.js"></script>
+<script>window.VERI = {};</script>
+<script src="veri/ilce.js"></script>
+<script src="veri/mahalle.js"></script>
+<script src="veri/metro_hat.js"></script>
+<script src="veri/istasyon.js"></script>
+<script src="veri/yurume.js"></script>
+<script src="veri/otobus_hat.js"></script>
+<script src="veri/besleme_kume.js"></script>
+<script src="veri/besleyici_rota.js"></script>
+<script src="veri/senaryo.js"></script>
+<script src="veri/izgara.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>

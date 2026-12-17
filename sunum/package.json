@@ -1,0 +1,1 @@
+{ "name": "cbs-metro-sunum", "private": true, "description": "Sunum üretici: node olustur.js", "dependencies": { "pptxgenjs": "^4.0.1" } }

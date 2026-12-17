@@ -1,0 +1,188 @@
+/* Paftalarla aynı dil: Segoe UI, koyu gri metin, doğrulanmış mavi/kırmızı paletler. */
+:root {
+  --murekkep: #222222;
+  --ikincil: #555555;
+  --cizgi: #e2e0db;
+  --kara: #f4f2ee;
+  --metro: #2b2b2b;
+  --vurgu: #f47230;
+  --panel-g: 372px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--murekkep);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; background: #fff; }
+
+#panel {
+  width: var(--panel-g);
+  flex: none;
+  height: 100%;
+  overflow-y: auto;
+  padding: 22px 22px 28px;
+  border-right: 1px solid var(--cizgi);
+  font-size: 14px;
+  line-height: 1.45;
+}
+#harita { flex: 1; height: 100%; background: #fff; }
+
+.baslik h1 { font-size: 22px; line-height: 1.2; margin: 0 0 6px; font-weight: 700; letter-spacing: -0.01em; }
+.giris { margin: 0; color: var(--ikincil); font-size: 14.5px; }
+
+.bolum { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--cizgi); }
+.bolum h2 { font-size: 15px; margin: 0 0 8px; font-weight: 600; }
+.not { color: var(--ikincil); font-size: 12.5px; margin: 0 0 8px; }
+
+select {
+  width: 100%; font: inherit; font-size: 14.5px; padding: 7px 8px;
+  border: 1px solid #b9b5ad; border-radius: 4px; background: #fff; color: var(--murekkep);
+}
+select:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid #1757ac; outline-offset: 2px;
+}
+
+.rozet { display: flex; align-items: center; gap: 6px; margin: 10px 0 6px; font-size: 13px; font-weight: 600; }
+.rozet svg { flex: none; }
+.rozet[data-tur="yurume"] { color: #1757ac; }
+.rozet[data-tur="otobus"] { color: #a63f06; }
+.rozet[data-tur="karma"] { color: var(--ikincil); }
+.aciklama { margin: 0 0 10px; }
+.ozet { margin: 10px 0 0; font-size: 13px; color: var(--ikincil); }
+.ozet b { color: var(--murekkep); }
+
+.lejant { display: grid; gap: 4px; }
+.lejant div { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.lejant i { width: 26px; height: 14px; border-radius: 2px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+
+/* Metro hat şeması: dikey hat, istasyon noktaları, nüfus çubukları */
+.hat-semasi { list-style: none; margin: 4px 0 0; padding: 0; position: relative; }
+.hat-semasi::before {
+  content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 4px; background: var(--metro); border-radius: 2px;
+}
+.hat-semasi li { position: relative; }
+.hat-semasi button {
+  display: grid; grid-template-columns: 18px 1fr; column-gap: 8px; align-items: center;
+  width: 100%; padding: 3px 4px 3px 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: inherit; border-radius: 4px;
+}
+.hat-semasi .nokta {
+  width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--metro); margin-left: 2px; position: relative; z-index: 1;
+}
+.hat-semasi .ad { font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; gap: 6px; }
+.hat-semasi .ad span:last-child { font-weight: 400; color: var(--ikincil); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hat-semasi .cubuk { grid-column: 2; height: 5px; background: #e3effc; border-radius: 3px; margin-top: 2px; overflow: hidden; }
+.hat-semasi .cubuk b { display: block; height: 100%; background: #2370cd; border-radius: 3px; }
+.hat-semasi button:hover, .hat-semasi li.etkin button { background: #f1f6fd; }
+.hat-semasi li.hedef .nokta { border-color: var(--vurgu); background: var(--vurgu); }
+.hat-semasi li.hedef .ad span:first-child::after { content: "  ★ hedef"; color: #a63f06; font-weight: 600; }
+
+.siralama { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.siralama li { counter-increment: s; }
+.siralama button {
+  display: grid; grid-template-columns: 26px 1fr auto; gap: 6px; width: 100%; padding: 4px 4px; border: 0; background: none;
+  font: inherit; font-size: 13px; text-align: left; cursor: pointer; color: inherit; border-radius: 4px;
+}
+.siralama button::before { content: counter(s) "."; color: var(--ikincil); font-variant-numeric: tabular-nums; text-align: right; }
+.siralama button:hover { background: #f1f6fd; }
+.siralama .deger { font-variant-numeric: tabular-nums; font-weight: 600; }
+.siralama .ilce { color: var(--ikincil); }
+.metin-dugme { margin-top: 6px; border: 0; background: none; padding: 2px 0; font: inherit; font-size: 13px; color: #1757ac; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+
+.secim { display: flex; gap: 8px; align-items: flex-start; margin: 6px 0; cursor: pointer; }
+.secim input { margin-top: 3px; accent-color: #1757ac; }
+.alt-lejant { display: grid; gap: 3px; margin: 2px 0 8px 24px; font-size: 12.5px; color: var(--ikincil); }
+.alt-lejant span { display: flex; align-items: center; gap: 8px; }
+.alt-lejant .cizgi { width: 26px; height: 4px; border-radius: 2px; }
+.alt-lejant .cizgi.ince { height: 2px; }
+.alt-lejant .kutu { width: 22px; height: 13px; border: 2px solid var(--r); background: color-mix(in srgb, var(--r) 30%, white); border-radius: 2px; }
+.alt-lejant line { stroke: var(--murekkep); }
+.y5 { stroke-width: 2.4; }
+.y10 { stroke-width: 1.8; stroke-dasharray: 6 4; }
+.y15 { stroke-width: 1.8; stroke-dasharray: 2 4; }
+
+.yontem summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.yontem ul { padding-left: 18px; margin: 10px 0; }
+.yontem li { margin-bottom: 6px; font-size: 13px; }
+
+/* Harita üstü öğeler */
+.leaflet-container { font-family: inherit; }
+.ipucu { font-size: 13px; padding: 4px 8px; border-radius: 4px; }
+.ist-etiket {
+  background: rgba(255,255,255,.92); border: 0; box-shadow: 0 0 0 1px rgba(0,0,0,.12); border-radius: 3px;
+  padding: 1px 5px; font-size: 12px; font-weight: 600; color: var(--murekkep);
+}
+.ist-etiket::before { display: none; }
+.ilce-etiket { background: rgba(255,255,255,.8); border: 0; box-shadow: none; border-radius: 3px; padding: 1px 6px; font-size: 12.5px; font-weight: 700; color: #6e6e6e; letter-spacing: .04em; }
+.ilce-etiket::before { display: none; }
+.kume-etiket { background: #fff; border: 1px solid #555; border-radius: 9px; padding: 0 5px; font-size: 11.5px; font-weight: 700; box-shadow: none; }
+.kume-etiket::before { display: none; }
+
+.leaflet-popup-content { margin: 12px 14px; font-size: 13px; line-height: 1.4; min-width: 260px; }
+.kart h3 { margin: 0; font-size: 16px; }
+.kart .alt { color: var(--ikincil); margin: 0 0 8px; }
+.kart table { border-collapse: collapse; width: 100%; }
+.kart td { padding: 2px 0; vertical-align: top; }
+.kart td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; padding-left: 10px; }
+.kart tr.secili td { color: #1757ac; }
+.kart .ara { padding-top: 8px; color: var(--ikincil); font-weight: 600; }
+.kart .ara td:last-child { font-weight: 400; }
+
+@media (max-width: 760px) {
+  body { flex-direction: column-reverse; }
+  #panel { width: 100%; height: 46vh; border-right: 0; border-top: 1px solid var(--cizgi); padding: 16px; }
+  #harita { height: 54vh; flex: none; }
+  .baslik h1 { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaflet-fade-anim .leaflet-popup, .leaflet-zoom-anim .leaflet-zoom-animated { transition: none !important; }
+}
+
+/* Noktayı sorgula aracı */
+.ana-dugme {
+  font: inherit; font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 4px; cursor: pointer;
+  border: 1.5px solid #1757ac; background: #fff; color: #1757ac;
+}
+.ana-dugme[aria-pressed="true"] { background: #1757ac; color: #fff; }
+.harita-sorgu, .harita-sorgu .leaflet-interactive { cursor: crosshair !important; }
+.sorgu-sonuc { margin-top: 10px; padding: 10px 12px; border-left: 3px solid #1757ac; background: #f6f9fe; }
+.sorgu-sonuc .buyuk { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.sorgu-sonuc .buyuk small { font-size: 13px; font-weight: 400; color: var(--ikincil); }
+.sorgu-sonuc p { margin: 4px 0 0; font-size: 13px; }
+.sorgu-sonuc .etiket-esik { display: inline-block; margin-top: 4px; font-size: 12.5px; font-weight: 600; }
+.sorgu-sonuc .etiket-esik.icinde { color: #1757ac; }
+.sorgu-sonuc .etiket-esik.disinda { color: #a63f06; }
+.sorgu-sonuc .bag { display: flex; gap: 8px; align-items: center; margin-top: 8px; font-size: 13px; }
+.sorgu-sonuc .bag i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+
+/* Senaryo görünümü: Süre kazancı / Bugün / Metroyla */
+.gorunum { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 8px; border: 1.5px solid #1757ac; border-radius: 5px; overflow: hidden; }
+.gorunum button { font: inherit; font-size: 13px; font-weight: 600; padding: 6px 4px; border: 0; background: #fff; color: #1757ac; cursor: pointer; }
+.gorunum button + button { border-left: 1.5px solid #1757ac; }
+.gorunum button[aria-pressed="true"] { background: #1757ac; color: #fff; }
+.oynat { width: 100%; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.oynat::before { content: ""; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+.oynat:disabled { opacity: .55; cursor: default; }
+.lejant i.tarama { background: repeating-linear-gradient(45deg, #e6e6e6 0 3px, #8a8a8a 3px 4.5px); }
+
+/* Mahalle renkleri gösterge değişince yumuşak geçer */
+.leaflet-mahalle-pane path { transition: fill .9s ease, fill-opacity .3s ease; }
+
+/* Harita üstü durum kartı: projektörden okunacak büyüklükte */
+.durum-kart {
+  background: rgba(255,255,255,.94); border-radius: 6px; padding: 10px 14px 11px; min-width: 220px; max-width: 300px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 4px 14px rgba(0,0,0,.08); color: var(--murekkep);
+}
+.durum-kart .ust { font-size: 12.5px; color: var(--ikincil); line-height: 1.3; }
+.durum-kart .sayi { font-size: 34px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; transition: color .6s ease; }
+.durum-kart .alt { font-size: 13px; line-height: 1.35; margin-top: 2px; }
+.durum-kart[data-tur="bugun"] .sayi { color: #953b06; }
+.durum-kart[data-tur="metro"] .sayi, .durum-kart[data-tur="kazanc"] .sayi { color: #1757ac; }
+
+/* Açılış: istasyon halka dalgası */
+.dalga { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #1757ac; animation: dalga 1.1s ease-out forwards; }
+@keyframes dalga { from { transform: scale(.25); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.tam-ekran a { font-size: 16px; line-height: 30px; }
+@media (prefers-reduced-motion: reduce) {
+  .leaflet-mahalle-pane path, .durum-kart .sayi { transition: none; }
+  .dalga { display: none; }
+}

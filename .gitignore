@@ -1,0 +1,34 @@
+# Büyük ham veriler (yeniden indirilebilir, GitHub'a girmez)
+veri/ham/osm/*.pbf
+veri/ham/uydu/
+# Overture binaları: scripts/07_overture_bina.bat ile yeniden indirilir (sürüm sabit)
+veri/ham/overture/
+*.tif
+*.jp2
+*.SAFE/
+
+# QGIS geçici dosyaları
+*.qgz~
+*.qgs~
+*.qmd~
+*_attachments.zip
+
+# Sistem
+Thumbs.db
+desktop.ini
+__pycache__/
+
+# Tarayıcının sayfa kaydederken oluşturduğu yardımcı klasörler (gereksiz)
+veri/ham/ekomobil/sayfalar/**/*_files/
+
+# Büyük kaynak PDF (yerel kopya)
+belgeler/kaynaklar/*.pdf
+
+sunum/node_modules/
+sunum/png/
+sunum/~$*
+sunum/_kontrol.pptx
+sunum/metro_gelirken_yeni.pptx
+rapor/node_modules/
+rapor/sayfa/
+rapor/~$*
